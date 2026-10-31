@@ -1,9 +1,9 @@
 use sysinfo::{MemoryRefreshKind, RefreshKind, System};
 
 fn main() {
-    let sys = System::new_with_specifics(
+    let Ok(sys) = System::new_with_specifics(
         RefreshKind::nothing().with_memory(MemoryRefreshKind::nothing().with_ram()),
-    );
+    ) else { return };
 
     let icon: &str = "";
 

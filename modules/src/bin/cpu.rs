@@ -3,9 +3,9 @@ use std::time::Duration;
 use sysinfo::{CpuRefreshKind, RefreshKind, System};
 
 fn main() {
-    let mut sys = System::new_with_specifics(
-        RefreshKind::nothing().with_cpu(CpuRefreshKind::nothing().with_cpu_usage()),
-    );
+    let Ok(mut sys) = System::new_with_specifics(
+        RefreshKind::nothing().with_cpu(CpuRefreshKind::nothing().with_usage()),
+    ) else { return };
     let icon: &str = "󰻠";
 
     loop {

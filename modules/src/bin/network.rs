@@ -18,7 +18,7 @@ fn format_rate(bytes_per_sec: f64) -> String {
 fn main() {
     const POLL_INTERVAL: Duration = Duration::from_secs(2);
 
-    let mut networks = Networks::new_with_refreshed_list();
+    let Ok(mut networks) = Networks::new_with_refreshed_list() else { return };
 
     // Record the starting time
     let mut last_time = Instant::now();

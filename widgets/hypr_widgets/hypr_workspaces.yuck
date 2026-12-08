@@ -1,5 +1,5 @@
 ; ━━━━ Workspaces ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-(deflisten hypr_workspaces_var `../../modules/target/release/hypr_workspaces _`)
+(deflisten hypr_workspaces_var `../../modules/hypr-ws/build/hypr-ws`)
 
 ;;	basic widget
 (defwidget hypr_workspaces [monitor]
@@ -12,7 +12,7 @@
         (button
           :vexpand true
           :onclick "hyprctl dispatch workspace ${i.id}"
-          :class "${i.class}"
+          :class {i.active ? "focused" : ""}
           "${i.name}")))
     )
 )

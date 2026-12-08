@@ -3,7 +3,7 @@
 
 ;;	basic widget
 (defwidget hypr_workspaces [monitor]
-    (eventbox :onscroll "hyprctl dispatch workspace e`echo {} | sed 's/up/-/\' | sed 's/down/+/'`1"
+  (eventbox :onscroll "if [ {} = up ]; then hyprctl dispatch 'hl.dsp.focus({ workspace = \"e-1\" })'; else hyprctl dispatch 'hl.dsp.focus({ workspace = \"e+1\" })'; fi"
     (box :class "workspace"
          :spacing 10
          :space-evenly false

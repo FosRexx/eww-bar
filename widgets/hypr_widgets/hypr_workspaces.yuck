@@ -11,7 +11,7 @@
       (for i in {hypr_workspaces_var[monitor].workspaces}
         (button
           :vexpand true
-          :onclick "hyprctl dispatch workspace ${i.id}"
+          :onclick "hyprctl dispatch 'hl.dsp.focus({ workspace = ${i.address} })'"
           :class {i.active ? "focused" : ""}
           "${i.name}")))
     )
